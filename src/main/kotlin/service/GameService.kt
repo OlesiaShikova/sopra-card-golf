@@ -112,7 +112,7 @@ class GameService(private val rootService: RootService) : AbstractRefreshingServ
                 }
             }
         } else {
-            for (i in 1..52) {
+            repeat(52) {
                 val value = CardValue.shortDeck().random()
                 val suit = CardSuit.entries.random()
                 drawStack.push(Card(cardValue = value, cardSuit = suit))

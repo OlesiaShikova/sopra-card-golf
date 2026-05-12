@@ -14,12 +14,21 @@ class RootService {
 
     var currentGame: Game? = null
     val refreshables: MutableList<Refreshable> = mutableListOf()
+
+    /**
+     * Adds a refreshable observer to receive game state updates.
+     * @param refreshable The observer to be added
+     */
     fun addRefreshable(refreshable: Refreshable) {
         refreshables.add(refreshable)
         gameService.addRefreshable(refreshable)
         playerActionService.addRefreshable(refreshable)
     }
 
+    /**
+     * Adds multiple refreshable observers at once.
+     * @param toAdd One or more Refreshable objects to be added
+     */
     fun addRefreshables(vararg toAdd: Refreshable) {
         toAdd.forEach(::addRefreshable)
     }
