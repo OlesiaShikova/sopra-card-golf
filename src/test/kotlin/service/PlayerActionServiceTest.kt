@@ -26,7 +26,7 @@ class PlayerActionServiceTest {
         rootService = RootService()
         rootService.gameService.startGame(
             playerNames = listOf("A", "B"),
-            isTestGame = true,
+            isTestGame = false,
             isRandom = true)
         game = checkNotNull(rootService.currentGame)
     }
