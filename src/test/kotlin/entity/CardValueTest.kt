@@ -1,4 +1,4 @@
-package entity;
+package entity
 
 
 import kotlin.test.Test
