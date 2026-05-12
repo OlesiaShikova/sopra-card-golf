@@ -13,8 +13,9 @@ package entity
 
 data class Player (
     val name : String,
-    private var currentScore : Int = 0,
-
-    val deck : MutableList<Card> = mutableListOf(),
-    var turn : Playeraction? = null
+    var currentScore : Int = 0,
+    var playedLastRound : Boolean = false,
+    var playedFirstRound : Boolean = false,
+    var deck : MutableList<Card> = mutableListOf(),
+    var turn : PlayerAction? = null
 )

@@ -13,9 +13,7 @@ package entity
  * @property playerAction the action that was performed, or `null` if not action-related.
  */
 data class LogMessage (
-    private val logId : Int,
-
     val cards : List<Card> = emptyList(),
     val player : Player? = null,
-    val playerAction: Playeraction? = null
+    val playerAction: PlayerAction? = null
 )

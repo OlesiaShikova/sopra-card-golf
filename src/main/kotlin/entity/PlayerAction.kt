@@ -3,7 +3,7 @@ package entity
 /**
  * Enum to represent the set of actions a [Player] can perform on their turn
  */
-enum class Playeraction {
+enum class PlayerAction {
     FLIP_ONE,
     FLIP_TWO,
     DRAW_FROM_DRAW_PILE,

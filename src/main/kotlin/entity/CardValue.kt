@@ -32,7 +32,7 @@ enum class CardValue {
      */
     override fun toString() =
         when(this) {
-            TWO -> "2"
+            TWO -> "-2"
             THREE -> "3"
             FOUR -> "4"
             FIVE -> "5"
@@ -41,10 +41,10 @@ enum class CardValue {
             EIGHT -> "8"
             NINE -> "9"
             TEN -> "10"
-            JACK -> "J"
-            QUEEN -> "Q"
-            KING -> "K"
-            ACE -> "A"
+            JACK -> "10"
+            QUEEN -> "10"
+            KING -> "0"
+            ACE -> "1"
         }
 
     /**
