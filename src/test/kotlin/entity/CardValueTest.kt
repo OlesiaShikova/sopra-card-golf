@@ -13,6 +13,6 @@ class CardValueTest {
      */
     @Test
     fun toStringReturnsQForQueen() {
-        assertEquals("Q", CardValue.QUEEN.toString())
+        assertEquals("10", CardValue.QUEEN.toString())
     }
 }

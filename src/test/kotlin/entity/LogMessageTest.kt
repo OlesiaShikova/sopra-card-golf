@@ -12,6 +12,6 @@ class LogMessageTest {
      */
     @Test
     fun cardsListDefaultsToEmpty() {
-        assertTrue(LogMessage(logId = 1).cards.isEmpty())
+        assertTrue(LogMessage().cards.isEmpty())
     }
 }

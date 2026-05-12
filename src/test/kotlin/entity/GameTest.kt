@@ -22,6 +22,9 @@ class GameTest {
      */
     @Test
     fun gameWith10PlayersThrowsException() {
-        assertThrows<IllegalArgumentException> { Game(players = players) }
+        assertThrows<IllegalArgumentException> { Game(
+            players = players,
+            currentPlayer = players[0],
+        ) }
     }
 }
