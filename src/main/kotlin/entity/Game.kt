@@ -5,8 +5,7 @@ import java.util.*
  * and [discardPile], and keeps a history of all actions in [logMessages].
  *
  * @property isTestGame`true` if the game is in test mode.
- * @property currentPlayer index into [playingOrder] indicating whose turn it currently is.
- * @property playingOrder ordered list of player names defining the turn sequence.
+ * @property currentPlayer index into [players] indicating whose turn it currently is.
  * @property players the active participants in the game (2–4 players).
  * @property discardPile the face-up pile of discarded cards.
  * @property drawPile the face-down pile of remaining cards to draw from (0–52 cards).
