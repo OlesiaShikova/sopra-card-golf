@@ -74,11 +74,9 @@ class PlayerActionService(private val rootService: RootService) : AbstractRefres
             action = PlayerAction.FLIP_TWO
             logMessage = LogMessage(listOf(card1, card2),  game.currentPlayer, action)
         }
-        onAllRefreshables {
-            refreshAfterFlipCards(listOf(game.currentPlayer.deck[cardIndices[0]],
-                                         game.currentPlayer.deck[cardIndices[1]]),
-                                  listOf(cardIndices[0], cardIndices[1]))
-        }
+        onAllRefreshables { refreshAfterFlipCards(listOf(game.currentPlayer.deck[cardIndices[0]],
+                                                        game.currentPlayer.deck[cardIndices[1]]),
+                                                        listOf(cardIndices[0], cardIndices[1]))}
         afterAction(game, logMessage)
     }
 
@@ -110,7 +108,7 @@ class PlayerActionService(private val rootService: RootService) : AbstractRefres
         checkNotNull(game)
         require(game.drawPile.isNotEmpty()) {"Draw pile is empty"}
         if (!game.currentPlayer.playedFirstRound) {
-            throw Exception("on the first turn Player can only flip two cards")
+            throw IllegalArgumentException("on the first turn Player can only flip two cards")
         }
         val drawnCard = game.drawPile.pop()
         drawnCard.isFlipped = true
@@ -154,7 +152,7 @@ class PlayerActionService(private val rootService: RootService) : AbstractRefres
         checkNotNull(game)
         require(game.discardPile.isNotEmpty()) {"Discard pile is empty"}
         if (!game.currentPlayer.playedFirstRound) {
-            throw Exception("on the first turn Player can only flip two cards")
+            throw IllegalArgumentException("on the first turn Player can only flip two cards")
         }
         val drawnCard = game.discardPile.pop()
         val replacedCard = game.currentPlayer.deck[cardIndex]

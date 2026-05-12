@@ -220,8 +220,6 @@ class GameService(private val rootService: RootService) : AbstractRefreshingServ
      */
     private fun calculateScore(player: Player) : Int {
         val deck = player.deck
-        require(deck.size == 0 ||  deck.size == 3 || deck.size == 6)
-        {"a player can not have ${deck.size} cards in deck"}
         var total = 0
         if (deck.size == 3) {
             for (card in deck) {

@@ -183,7 +183,7 @@ class GameServiceTest {
      * When a player has 3 cards of the same value, the entire row should be removed.
      */
     @Test
-    fun clearRowCorrectly() {
+    fun clearRowWith3CardsInDeck() {
         rootService.gameService.startGame(listOf("A", "B"),
             isTestGame = false,
             isRandom = false)
@@ -191,6 +191,26 @@ class GameServiceTest {
         game.currentPlayer.deck = mutableListOf(Card(cardValue = CardValue.TEN, cardSuit = CardSuit.HEARTS),
                                                 Card(cardValue = CardValue.TEN, cardSuit = CardSuit.SPADES),
                                                 Card(cardValue = CardValue.TEN, cardSuit = CardSuit.CLUBS))
+        rootService.gameService.clearRow()
+        assertEquals(0, game.currentPlayer.deck.size)
+    }
+
+    /**
+     * Tests whether clearing a row works correctly.
+     * When a player has 3 cards of the same value in each row, both rows should be removed.
+     */
+    @Test
+    fun clearRowWith6CardsInDeck() {
+        rootService.gameService.startGame(listOf("A", "B"),
+            isTestGame = false,
+            isRandom = false)
+        game = checkNotNull(rootService.currentGame)
+        game.currentPlayer.deck = mutableListOf(Card(cardValue = CardValue.TEN, cardSuit = CardSuit.HEARTS),
+            Card(cardValue = CardValue.TEN, cardSuit = CardSuit.SPADES),
+            Card(cardValue = CardValue.TEN, cardSuit = CardSuit.CLUBS),
+            Card(cardValue = CardValue.KING, cardSuit = CardSuit.CLUBS),
+            Card(cardValue = CardValue.KING, cardSuit = CardSuit.SPADES),
+            Card(cardValue = CardValue.KING, cardSuit = CardSuit.HEARTS))
         rootService.gameService.clearRow()
         assertEquals(0, game.currentPlayer.deck.size)
     }
@@ -215,6 +235,7 @@ class GameServiceTest {
         val returnValue = calculateScore.invoke(rootService.gameService, game.currentPlayer)
         assertEquals(8, returnValue)
     }
+
 
     /**
      * Tests that the function startLastRound causes [Game.lastRoundStarted] to change to true

@@ -78,6 +78,17 @@ class PlayerActionServiceTest {
 
     /**
      * Tests whether an [IllegalArgumentException] is thrown
+     * when attempting to flip already face-up card
+     */
+    @Test
+    fun flipCardTryToFlipFaceUpCard() {
+        game.currentPlayer.playedFirstRound = true
+        game.currentPlayer.deck[1].isFlipped = true
+        assertThrows<IllegalArgumentException> { rootService.playerActionService.flipCard(listOf(1)) }
+    }
+
+    /**
+     * Tests whether an [IllegalArgumentException] is thrown
      * when attempting to draw from an empty draw pile.
      */
     @Test
@@ -86,6 +97,15 @@ class PlayerActionServiceTest {
         assertThrows<IllegalArgumentException> {
             rootService.playerActionService.drawFromDrawPile(true, 2)
         }
+    }
+
+    /**
+     * Tests whether an [IllegalArgumentException] is thrown
+     * when attempting to draw from draw pile as the first action of player
+     */
+    @Test
+    fun drawFromDrawPileAsFirstAction() {
+        assertThrows<IllegalArgumentException> {rootService.playerActionService.drawFromDrawPile(true,2)}
     }
 
     /**
@@ -129,6 +149,15 @@ class PlayerActionServiceTest {
     }
 
     /**
+     * Tests whether an [IllegalArgumentException] is thrown
+     * when attempting to draw from discard pile as the first action of player
+     */
+    @Test
+    fun drawFromDiscardPileAsFirstAction() {
+        assertThrows<IllegalArgumentException> {rootService.playerActionService.drawFromDiscardPile(2)}
+    }
+
+    /**
      * Tests drawing a card from the discard pile correctly.
      * The card from the discard pile replaces the selected card in the player's deck,
      * and the old card is placed on the discard pile.
@@ -142,5 +171,13 @@ class PlayerActionServiceTest {
 
         assertEquals(card, game.discardPile.lastElement())
         assertEquals(cardFromDiscardPile, game.players[0].deck[5])
+    }
+
+    @Test
+    fun afterActionCorrectly() {
+        game.currentPlayer.playedFirstRound = true
+        game.lastRoundStarted = true
+        rootService.playerActionService.drawFromDiscardPile(2)
+        assertEquals(true, game.players[0].playedLastRound)
     }
 }
