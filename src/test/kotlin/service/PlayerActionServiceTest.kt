@@ -173,6 +173,10 @@ class PlayerActionServiceTest {
         assertEquals(cardFromDiscardPile, game.players[0].deck[5])
     }
 
+    /**
+     * Tests that if the last round is currently underway ([Game.lastRoundStarted] is true),
+     * then [Player.playedLastRound] value should be changed to true.
+     */
     @Test
     fun afterActionCorrectly() {
         game.currentPlayer.playedFirstRound = true
