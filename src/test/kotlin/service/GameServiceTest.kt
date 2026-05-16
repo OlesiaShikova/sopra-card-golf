@@ -191,6 +191,7 @@ class GameServiceTest {
         game.currentPlayer.deck = mutableListOf(Card(cardValue = CardValue.TEN, cardSuit = CardSuit.HEARTS),
                                                 Card(cardValue = CardValue.TEN, cardSuit = CardSuit.SPADES),
                                                 Card(cardValue = CardValue.TEN, cardSuit = CardSuit.CLUBS))
+        for (card in game.currentPlayer.deck) {card.isFlipped = true}
         rootService.gameService.clearRow()
         assertEquals(0, game.currentPlayer.deck.size)
     }
@@ -211,6 +212,7 @@ class GameServiceTest {
             Card(cardValue = CardValue.KING, cardSuit = CardSuit.CLUBS),
             Card(cardValue = CardValue.KING, cardSuit = CardSuit.SPADES),
             Card(cardValue = CardValue.KING, cardSuit = CardSuit.HEARTS))
+        for (card in game.currentPlayer.deck) {card.isFlipped = true}
         rootService.gameService.clearRow()
         assertEquals(0, game.currentPlayer.deck.size)
     }

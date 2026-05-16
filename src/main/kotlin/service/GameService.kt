@@ -174,23 +174,27 @@ class GameService(private val rootService: RootService) : AbstractRefreshingServ
         {"a player can not have ${deck.size} cards in deck"}
         if (deck.size == 0) return
         if (deck.size == 6) {
-            if ((deck[3].cardValue == deck[4].cardValue) &&
-                (deck[4].cardValue == deck[5].cardValue)){
-                repeat(3) {
-                    val card = deck[3]
-                    card.isFlipped = true
-                    game.discardPile.push(card)
-                    deck.removeAt(3)
+            if (deck[3].isFlipped && deck[4].isFlipped && deck[5].isFlipped) {
+                if ((deck[3].cardValue == deck[4].cardValue) &&
+                    (deck[4].cardValue == deck[5].cardValue)
+                ) {
+                    repeat(3) {
+                        val card = deck[3]
+                        game.discardPile.push(card)
+                        deck.removeAt(3)
+                    }
                 }
             }
         }
-        if ((deck[0].cardValue == deck[1].cardValue) &&
-            (deck[1].cardValue == deck[2].cardValue)){
-            repeat(3) {
-                val card = deck[0]
-                card.isFlipped = true
-                game.discardPile.push(card)
-                deck.removeAt(0)
+        if (deck[0].isFlipped && deck[1].isFlipped && deck[2].isFlipped) {
+            if ((deck[0].cardValue == deck[1].cardValue) &&
+                (deck[1].cardValue == deck[2].cardValue)
+            ) {
+                repeat(3) {
+                    val card = deck[0]
+                    game.discardPile.push(card)
+                    deck.removeAt(0)
+                }
             }
         }
     }
