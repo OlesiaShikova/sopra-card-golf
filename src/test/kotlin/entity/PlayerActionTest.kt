@@ -1,4 +1,5 @@
 package entity
+import org.junit.jupiter.api.Assertions.assertEquals
 import kotlin.test.*
 import org.junit.jupiter.api.Test
 
@@ -12,6 +13,6 @@ class PlayerActionTest {
      */
     @Test
     fun enumContainsExactly4Actions() {
-        assertEquals(4, PlayerAction.entries.size)
+        assertEquals(4, PlayerAction.values().size)
     }
 }

@@ -240,6 +240,7 @@ class GameService(private val rootService: RootService) : AbstractRefreshingServ
         return total
     }
 
+
     /**
      * Marks the start of the last round by setting [Game.lastRoundStarted] to `true`.
      *
